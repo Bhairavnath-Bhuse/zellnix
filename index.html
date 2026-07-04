@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Zellvix</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Inter,sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+
+background:#081120;
+color:white;
+overflow-x:hidden;
+
+}
+
+body::before{
+
+content:"";
+position:fixed;
+width:700px;
+height:700px;
+background:#2563eb;
+filter:blur(180px);
+opacity:.18;
+top:-250px;
+left:-200px;
+z-index:-2;
+
+animation:move1 12s infinite ease-in-out;
+
+}
+
+body::after{
+
+content:"";
+position:fixed;
+width:500px;
+height:500px;
+background:#7c3aed;
+filter:blur(160px);
+opacity:.18;
+bottom:-200px;
+right:-100px;
+z-index:-2;
+
+animation:move2 14s infinite ease-in-out;
+
+}
+
+@keyframes move1{
+
+50%{
+
+transform:translate(100px,80px);
+
+}
+
+}
+
+@keyframes move2{
+
+50%{
+
+transform:translate(-80px,-80px);
+
+}
+
+}
+
+nav{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+padding:22px 8%;
+
+position:sticky;
+top:0;
+
+backdrop-filter:blur(15px);
+
+background:rgba(8,17,32,.45);
+
+border-bottom:1px solid rgba(255,255,255,.08);
+
+z-index:1000;
+
+}
+
+.logo{
+
+font-size:24px;
+font-weight:800;
+
+letter-spacing:.5px;
+
+}
+
+.logo span{
+
+color:#3b82f6;
+
+}
+
+nav ul{
+
+display:flex;
+gap:35px;
+
+list-style:none;
+
+}
+
+nav a{
+
+color:white;
+text-decoration:none;
+transition:.3s;
+
+}
+
+nav a:hover{
+
+color:#60a5fa;
+
+}
+
+.hero{
+
+min-height:92vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+padding:0 8%;
+
+}
+
+.hero-content{
+
+max-width:760px;
+
+text-align:center;
+
+animation:fade 1s;
+
+}
+
+.hero h1{
+
+font-size:60px;
+
+font-weight:800;
+
+line-height:1.1;
+
+margin-bottom:20px;
+
+}
+
+.hero p{
+
+font-size:20px;
+
+color:#cbd5e1;
+
+line-height:1.8;
+
+margin-bottom:40px;
+
+}
+
+.btn{
+
+display:inline-block;
+
+padding:16px 34px;
+
+border-radius:50px;
+
+text-decoration:none;
+
+font-weight:600;
+
+transition:.3s;
+
+}
+
+.primary{
+
+background:#2563eb;
+
+color:white;
+
+}
+
+.primary:hover{
+
+transform:translateY(-4px);
+
+box-shadow:0 18px 45px rgba(37,99,235,.35);
+
+}
+
+.secondary{
+
+margin-left:15px;
+
+border:1px solid rgba(255,255,255,.2);
+
+color:white;
+
+}
+
+.secondary:hover{
+
+background:white;
+
+color:#111;
+
+}
+
+.cards{
+
+padding:80px 8%;
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+gap:30px;
+
+}
+
+.card{
+
+background:rgba(255,255,255,.05);
+
+padding:35px;
+
+border-radius:18px;
+
+border:1px solid rgba(255,255,255,.08);
+
+transition:.35s;
+
+backdrop-filter:blur(15px);
+
+}
+
+.card:hover{
+
+transform:translateY(-10px);
+
+border-color:#2563eb;
+
+}
+
+.card h3{
+
+margin-bottom:15px;
+
+}
+
+.card p{
+
+color:#cbd5e1;
+
+line-height:1.7;
+
+}
+
+footer{
+
+padding:50px 8%;
+
+border-top:1px solid rgba(255,255,255,.08);
+
+display:flex;
+
+justify-content:space-between;
+
+flex-wrap:wrap;
+
+gap:20px;
+
+}
+
+footer a{
+
+color:#94a3b8;
+
+text-decoration:none;
+
+margin-right:18px;
+
+}
+
+footer a:hover{
+
+color:white;
+
+}
+
+.copy{
+
+color:#64748b;
+
+}
+
+@keyframes fade{
+
+from{
+
+opacity:0;
+transform:translateY(50px);
+
+}
+
+to{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+}
+
+@media(max-width:768px){
+
+.hero h1{
+
+font-size:42px;
+
+}
+
+.hero p{
+
+font-size:17px;
+
+}
+
+nav{
+
+padding:18px 5%;
+
+}
+
+nav ul{
+
+gap:18px;
+
+font-size:14px;
+
+}
+
+footer{
+
+flex-direction:column;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+
+<span>Zellvix</span>
+
+</div>
+
+<ul>
+
+<li><a href="#">Home</a></li>
+<li><a href="#features">Features</a></li>
+<li><a href="/privacy-policy">Privacy Policy</a></li>
+
+</ul>
+
+</nav>
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>
+
+Build Better Instagram Experiences
+
+</h1>
+
+<p>
+
+Zellvix is designed to securely integrate with Instagram using the official Meta APIs. We prioritize privacy, security, and a seamless experience for our users.
+
+</p>
+
+<a href="/privacy-policy" class="btn primary">
+
+Privacy Policy
+
+</a>
+
+<a href="#features" class="btn secondary">
+
+Learn More
+
+</a>
+
+</div>
+
+</section>
+
+<section class="cards" id="features">
+
+<div class="card">
+
+<h3>🔒 Secure Authentication</h3>
+
+<p>
+
+We use Meta's official authentication flow to ensure your account credentials remain protected.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>⚡ Fast & Reliable</h3>
+
+<p>
+
+Our application is optimized for speed and reliability, delivering a smooth user experience.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>📊 Official API Integration</h3>
+
+<p>
+
+We only access information that users explicitly authorize through the official Instagram Graph API.
+
+</p>
+
+</div>
+
+</section>
+
+<footer>
+
+<div class="copy">
+
+© 2026 Zellvix. All Rights Reserved.
+
+</div>
+
+<div>
+
+<a href="/privacy-policy">Privacy Policy</a>
+<a href="/terms">Terms of Service</a>
+<a href="/data-deletion">Data Deletion</a>
+
+</div>
+
+</footer>
+
+</body>
+</html>
